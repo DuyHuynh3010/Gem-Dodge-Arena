@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+{% block main %}
+<div class="upgrade-page">
+  <section class="upgrade-hero">
+    <div>
+      <p class="upgrade-kicker">WAVE CLEARED</p>
+      <h1 class="upgrade-title">Prepare for Wave {{ progress.wave + 1 }}</h1>
+      <p class="upgrade-subtitle">
+        Spend your gems to strengthen your character before the next round.
+      </p>
+    </div>
+
+    <div class="upgrade-summary">
+      <div class="summary-card">
+        <span class="summary-label">Gems</span>
+        <span class="summary-value">{{ progress.gems }}</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Score</span>
+        <span class="summary-value">{{ progress.score }}</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Current Wave</span>
+        <span class="summary-value">{{ progress.wave }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-panel">
+    <div class="panel-header">
+      <h2>Current Build</h2>
+      <span class="panel-badge">Player Stats</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-name">Speed</span>
+        <span class="stat-number">{{ "%.2f"|format(progress.speed) }}</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-name">Max Health</span>
+        <span class="stat-number">{{ progress.hp_max }}</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-name">Damage</span>
+        <span class="stat-number">{{ progress.damage }}</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-name">Critical Damage</span>
+        <span class="stat-number">x{{ "%.2f"|format(progress.crit_mult) }}</span>
+      </div>
+    </div>
+
+    <div class="skills-row">
+      <span class="skill-pill {{ 'owned' if progress.has_pierce else '' }}">
+        Pierce Shot: {{ "Owned" if progress.has_pierce else "Not Owned" }}
+      </span>
+      <span class="skill-pill {{ 'owned' if progress.has_heal_bonus else '' }}">
+        Heal Bonus: {{ "Owned" if progress.has_heal_bonus else "Not Owned" }}
+      </span>
+      <span class="skill-pill {{ 'owned' if progress.has_gem_bonus else '' }}">
+        Gem Bonus: {{ "Owned" if progress.has_gem_bonus else "Not Owned" }}
+      </span>
+    </div>
+  </section>
+
+  <section class="shop-panel">
+    <div class="panel-header">
+      <h2>Upgrade Shop</h2>
+      <span class="panel-badge">Spend Gems</span>
+    </div>
+
+    <div class="upgrade-grid">
+      <form method="post" action="/buy-upgrade" class="upgrade-card">
+        <input type="hidden" name="choice" value="speed">
+        <div class="upgrade-card-top">
+          <h3>Speed Upgrade</h3>
+          <span class="upgrade-tag">Movement</span>
+        </div>
+        <p class="upgrade-desc">Move faster and dodge enemy bullets more easily.</p>
+        <div class="upgrade-meta">
+          <span>+0.12 Speed</span>
+        </div>
+        <button type="submit" class="upgrade-btn">Buy Speed</button>
+      </form>
+
+      <form method="post" action="/buy-upgrade" class="upgrade-card">
+        <input type="hidden" name="choice" value="hp">
+        <div class="upgrade-card-top">
+          <h3>Max Health</h3>
+          <span class="upgrade-tag">Survival</span>
+        </div>
+        <p class="upgrade-desc">Increase your total HP for the next battles.</p>
+        <div class="upgrade-meta">
+          <span>+10 Max HP</span>
+        </div>
+        <button type="submit" class="upgrade-btn">Buy Health</button>
+      </form>
+
+      <form method="post" action="/buy-upgrade" class="upgrade-card">
+        <input type="hidden" name="choice" value="damage">
+        <div class="upgrade-card-top">
+          <h3>Damage Upgrade</h3>
+          <span class="upgrade-tag">Attack</span>
+        </div>
+        <p class="upgrade-desc">Make every shot hit harder.</p>
+        <div class="upgrade-meta">
+          <span>+1 Damage</span>
+        </div>
+        <button type="submit" class="upgrade-btn">Buy Damage</button>
+      </form>
+
+      <form method="post" action="/buy-upgrade" class="upgrade-card">
+        <input type="hidden" name="choice" value="crit">
+        <div class="upgrade-card-top">
+          <h3>Critical Damage</h3>
+          <span class="upgrade-tag">Burst</span>
+        </div>
+        <p class="upgrade-desc">Increase the multiplier of critical hits.</p>
+        <div class="upgrade-meta">
+          <span>+0.25x Crit Damage</span>
+        </div>
+        <button type="submit" class="upgrade-btn">Buy Crit</button>
+      </form>
+
+      <form method="post" action="/buy-upgrade" class="upgrade-card">
+        <input type="hidden" name="choice" value="pierce">
+        <div class="upgrade-card-top">
+          <h3>Pierce Shot</h3>
+          <span class="upgrade-tag">Skill</span>
+        </div>
+        <p class="upgrade-desc">Your bullets can pass through enemies.</p>
+        <div class="upgrade-meta">
+          <span>{{ "Already Owned" if progress.has_pierce else "One-time Skill" }}</span>
+        </div>
+        <button type="submit" class="upgrade-btn" {% if progress.has_pierce %}disabled{% endif %}>
+          {{ "Owned" if progress.has_pierce else "Buy Pierce" }}
+        </button>
+      </form>
+
+      <form method="post" action="/buy-upgrade" class="upgrade-card">
+        <input type="hidden" name="choice" value="heal_bonus">
+        <div class="upgrade-card-top">
+          <h3>Heal Bonus</h3>
+          <span class="upgrade-tag">Skill</span>
+        </div>
+        <p class="upgrade-desc">Gain extra healing when starting a new wave.</p>
+        <div class="upgrade-meta">
+          <span>{{ "Already Owned" if progress.has_heal_bonus else "One-time Skill" }}</span>
+        </div>
+        <button type="submit" class="upgrade-btn" {% if progress.has_heal_bonus %}disabled{% endif %}>
+          {{ "Owned" if progress.has_heal_bonus else "Buy Heal Bonus" }}
+        </button>
+      </form>
+
+      <form method="post" action="/buy-upgrade" class="upgrade-card">
+        <input type="hidden" name="choice" value="gem_bonus">
+        <div class="upgrade-card-top">
+          <h3>Gem Bonus</h3>
+          <span class="upgrade-tag">Economy</span>
+        </div>
+        <p class="upgrade-desc">Earn more gems when enemies are defeated.</p>
+        <div class="upgrade-meta">
+          <span>{{ "Already Owned" if progress.has_gem_bonus else "One-time Skill" }}</span>
+        </div>
+        <button type="submit" class="upgrade-btn" {% if progress.has_gem_bonus %}disabled{% endif %}>
+          {{ "Owned" if progress.has_gem_bonus else "Buy Gem Bonus" }}
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="continue-panel">
+    <form method="post" action="/next-wave">
+      <button type="submit" class="next-wave-btn">Continue to Next Wave</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

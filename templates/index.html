@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block main %}
+  <div class="hud-row">
+    <div class="hint">
+      WASD/Arrow: move • P: pause • R: restart
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+  </div>
+
+  <script>
+    window.PROGRESS = {
+      wave: {{ progress.wave }},
+      score: {{ progress.score }},
+      gems: {{ progress.gems }},
+      hp_max: {{ progress.hp_max }},
+      damage: {{ progress.damage }},
+      speed: {{ progress.speed }},
+      crit_mult: {{ progress.crit_mult }},
+      has_pierce: {{ progress.has_pierce }},
+      has_heal_bonus: {{ progress.has_heal_bonus }},
+      has_gem_bonus: {{ progress.has_gem_bonus }}
+    };
+  </script>
+
+  <script src="/static/game.js"></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title if title else "Gem Dodge Arena" }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gem Dodge Arena</div>
+    <nav class="nav">
+      {% if session.get("user_id") %}
+        <span class="user">Hi, {{ session.get("username") }}</span>
+        <a href="/">Play</a>
+        <a href="/leaderboard">Leaderboard</a>
+        <a href="/logout">Logout</a>
+      {% else %}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

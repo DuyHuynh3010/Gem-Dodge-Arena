@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block main %}
+  <h1>Leaderboard (Top 10)</h1>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Score</th>
+        <th>Wave</th>
+        <th>Gems</th>
+        <th>When</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.username }}</td>
+          <td>{{ r.score }}</td>
+          <td>{{ r.wave }}</td>
+          <td>{{ r.gems }}</td>
+          <td>{{ r.created_at }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

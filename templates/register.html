@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block main %}
+  <h1>Register</h1>
+  <form method="post" class="form">
+    <label>Username</label>
+    <input name="username" autocomplete="username" />
+
+    <label>Password</label>
+    <input name="password" type="password" autocomplete="new-password" />
+
+    <label>Confirm</label>
+    <input name="confirmation" type="password" autocomplete="new-password" />
+
+    <button type="submit">Create account</button>
+  </form>
+{% endblock %}
