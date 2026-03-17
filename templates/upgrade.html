@@ -1,5 +1,11 @@
 {% extends "layout.html" %}
 {% block main %}
+
+{% set speed_cost = 6 + ((progress.speed - 0.95) * 40)|int %}
+{% set hp_cost = 8 + ((progress.hp_max - 30) // 5) %}
+{% set dmg_cost = 10 + (progress.damage - 4) * 3 %}
+{% set crit_cost = 12 + ((progress.crit_mult - 1.5) * 20)|int %}
+
 <div class="upgrade-page">
   <section class="upgrade-hero">
     <div>
@@ -71,6 +77,8 @@
     </div>
 
     <div class="upgrade-grid">
+
+      <!-- SPEED -->
       <form method="post" action="/buy-upgrade" class="upgrade-card">
         <input type="hidden" name="choice" value="speed">
         <div class="upgrade-card-top">
@@ -79,11 +87,15 @@
         </div>
         <p class="upgrade-desc">Move faster and dodge enemy bullets more easily.</p>
         <div class="upgrade-meta">
-          <span>+0.12 Speed</span>
+          <span>+0.12 Speed • {{ speed_cost }} gems</span>
         </div>
-        <button type="submit" class="upgrade-btn">Buy Speed</button>
+        <button type="submit" class="upgrade-btn"
+          {% if progress.gems < speed_cost %}disabled{% endif %}>
+          Buy Speed
+        </button>
       </form>
 
+      <!-- HP -->
       <form method="post" action="/buy-upgrade" class="upgrade-card">
         <input type="hidden" name="choice" value="hp">
         <div class="upgrade-card-top">
@@ -92,11 +104,15 @@
         </div>
         <p class="upgrade-desc">Increase your total HP for the next battles.</p>
         <div class="upgrade-meta">
-          <span>+10 Max HP</span>
+          <span>+10 Max HP • {{ hp_cost }} gems</span>
         </div>
-        <button type="submit" class="upgrade-btn">Buy Health</button>
+        <button type="submit" class="upgrade-btn"
+          {% if progress.gems < hp_cost %}disabled{% endif %}>
+          Buy Health
+        </button>
       </form>
 
+      <!-- DAMAGE -->
       <form method="post" action="/buy-upgrade" class="upgrade-card">
         <input type="hidden" name="choice" value="damage">
         <div class="upgrade-card-top">
@@ -105,11 +121,15 @@
         </div>
         <p class="upgrade-desc">Make every shot hit harder.</p>
         <div class="upgrade-meta">
-          <span>+1 Damage</span>
+          <span>+1 Damage • {{ dmg_cost }} gems</span>
         </div>
-        <button type="submit" class="upgrade-btn">Buy Damage</button>
+        <button type="submit" class="upgrade-btn"
+          {% if progress.gems < dmg_cost %}disabled{% endif %}>
+          Buy Damage
+        </button>
       </form>
 
+      <!-- CRIT -->
       <form method="post" action="/buy-upgrade" class="upgrade-card">
         <input type="hidden" name="choice" value="crit">
         <div class="upgrade-card-top">
@@ -118,11 +138,15 @@
         </div>
         <p class="upgrade-desc">Increase the multiplier of critical hits.</p>
         <div class="upgrade-meta">
-          <span>+0.25x Crit Damage</span>
+          <span>+0.25x Crit Damage • {{ crit_cost }} gems</span>
         </div>
-        <button type="submit" class="upgrade-btn">Buy Crit</button>
+        <button type="submit" class="upgrade-btn"
+          {% if progress.gems < crit_cost %}disabled{% endif %}>
+          Buy Crit
+        </button>
       </form>
 
+      <!-- PIERCE -->
       <form method="post" action="/buy-upgrade" class="upgrade-card">
         <input type="hidden" name="choice" value="pierce">
         <div class="upgrade-card-top">
@@ -131,13 +155,15 @@
         </div>
         <p class="upgrade-desc">Your bullets can pass through enemies.</p>
         <div class="upgrade-meta">
-          <span>{{ "Already Owned" if progress.has_pierce else "One-time Skill" }}</span>
+          <span>{{ "Already Owned" if progress.has_pierce else "20 gems" }}</span>
         </div>
-        <button type="submit" class="upgrade-btn" {% if progress.has_pierce %}disabled{% endif %}>
+        <button type="submit" class="upgrade-btn"
+          {% if progress.has_pierce or progress.gems < 20 %}disabled{% endif %}>
           {{ "Owned" if progress.has_pierce else "Buy Pierce" }}
         </button>
       </form>
 
+      <!-- HEAL -->
       <form method="post" action="/buy-upgrade" class="upgrade-card">
         <input type="hidden" name="choice" value="heal_bonus">
         <div class="upgrade-card-top">
@@ -146,13 +172,15 @@
         </div>
         <p class="upgrade-desc">Gain extra healing when starting a new wave.</p>
         <div class="upgrade-meta">
-          <span>{{ "Already Owned" if progress.has_heal_bonus else "One-time Skill" }}</span>
+          <span>{{ "Already Owned" if progress.has_heal_bonus else "18 gems" }}</span>
         </div>
-        <button type="submit" class="upgrade-btn" {% if progress.has_heal_bonus %}disabled{% endif %}>
+        <button type="submit" class="upgrade-btn"
+          {% if progress.has_heal_bonus or progress.gems < 18 %}disabled{% endif %}>
           {{ "Owned" if progress.has_heal_bonus else "Buy Heal Bonus" }}
         </button>
       </form>
 
+      <!-- GEM -->
       <form method="post" action="/buy-upgrade" class="upgrade-card">
         <input type="hidden" name="choice" value="gem_bonus">
         <div class="upgrade-card-top">
@@ -161,19 +189,24 @@
         </div>
         <p class="upgrade-desc">Earn more gems when enemies are defeated.</p>
         <div class="upgrade-meta">
-          <span>{{ "Already Owned" if progress.has_gem_bonus else "One-time Skill" }}</span>
+          <span>{{ "Already Owned" if progress.has_gem_bonus else "16 gems" }}</span>
         </div>
-        <button type="submit" class="upgrade-btn" {% if progress.has_gem_bonus %}disabled{% endif %}>
+        <button type="submit" class="upgrade-btn"
+          {% if progress.has_gem_bonus or progress.gems < 16 %}disabled{% endif %}>
           {{ "Owned" if progress.has_gem_bonus else "Buy Gem Bonus" }}
         </button>
       </form>
+
     </div>
   </section>
 
   <section class="continue-panel">
     <form method="post" action="/next-wave">
-      <button type="submit" class="next-wave-btn">Continue to Next Wave</button>
+      <button type="submit" class="next-wave-btn">
+        Continue to Next Wave
+      </button>
     </form>
   </section>
 </div>
+
 {% endblock %}
