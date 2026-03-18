@@ -1,13 +1,15 @@
 {% extends "layout.html" %}
 {% block main %}
-  <h1>Login</h1>
-  <form method="post" class="form">
-    <label>Username</label>
-    <input name="username" autocomplete="username" />
+  <div class="auth-box">
+    <h1>Login</h1>
+    <form method="post" class="form">
+      <label>Username</label>
+      <input name="username" autocomplete="username" />
 
-    <label>Password</label>
-    <input name="password" type="password" autocomplete="current-password" />
+      <label>Password</label>
+      <input name="password" type="password" autocomplete="current-password" />
 
-    <button type="submit">Login</button>
-  </form>
+      <button type="submit">Login</button>
+    </form>
+  </div>
 {% endblock %}
